@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://bowoirar4bveu"]
+
+[ext_resource type="Script" uid="uid://dswutsnifeak6" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://b4lwbvommc4dk" path="res://court.gd" id="2_court"]
+
+[sub_resource type="FontVariation" id="Font_title"]
+variation_embolden = 0.8
+variation_transform = Transform2D(1, 0.18, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="Font_hud"]
+variation_embolden = 0.5
+spacing_glyph = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_key"]
+bg_color = Color(0.843, 1, 0.341, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 44.0
+offset_right = 300.0
+offset_bottom = 104.0
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 30
+text = "EPIC PONG"
+vertical_alignment = 1
+
+[node name="LeftScore" type="Label" parent="."]
+offset_left = 532.0
+offset_right = 612.0
+offset_bottom = 104.0
+theme_override_fonts/font = SubResource("Font_hud")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="Label" parent="."]
+offset_left = 612.0
+offset_right = 668.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0.843, 1, 0.341, 1)
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 28
+text = "/"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightScore" type="Label" parent="."]
+offset_left = 668.0
+offset_right = 748.0
+offset_bottom = 104.0
+theme_override_fonts/font = SubResource("Font_hud")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Goal" type="Label" parent="."]
+offset_left = 990.0
+offset_right = 1236.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0.72, 0.75, 0.78, 1)
+theme_override_fonts/font = SubResource("Font_hud")
+theme_override_font_sizes/font_size = 16
+text = "FIRST TO 7"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Court" type="Control" parent="."]
+offset_left = 44.0
+offset_top = 104.0
+offset_right = 1236.0
+offset_bottom = 632.0
+clip_contents = true
+script = ExtResource("2_court")
+
+[node name="Left" type="ColorRect" parent="Court"]
+offset_left = 32.0
+offset_top = 212.0
+offset_right = 48.0
+offset_bottom = 316.0
+
+[node name="Right" type="ColorRect" parent="Court"]
+offset_left = 1144.0
+offset_top = 212.0
+offset_right = 1160.0
+offset_bottom = 316.0
+
+[node name="Ball" type="ColorRect" parent="Court"]
+offset_left = 587.0
+offset_top = 255.0
+offset_right = 605.0
+offset_bottom = 273.0
+color = Color(0.843, 1, 0.341, 1)
+
+[node name="Winner" type="Label" parent="."]
+visible = false
+offset_left = 320.0
+offset_top = 294.0
+offset_right = 960.0
+offset_bottom = 442.0
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 54
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftControls" type="Label" parent="."]
+offset_left = 44.0
+offset_top = 632.0
+offset_right = 304.0
+offset_bottom = 720.0
+theme_override_colors/font_color = Color(0.72, 0.75, 0.78, 1)
+theme_override_fonts/font = SubResource("Font_hud")
+text = "W / S     PLAYER 1"
+vertical_alignment = 1
+
+[node name="RightControls" type="Label" parent="."]
+offset_left = 976.0
+offset_top = 632.0
+offset_right = 1236.0
+offset_bottom = 720.0
+theme_override_colors/font_color = Color(0.72, 0.75, 0.78, 1)
+theme_override_fonts/font = SubResource("Font_hud")
+text = "PLAYER 2     ↑ / ↓"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Key" type="Label" parent="."]
+offset_left = 547.0
+offset_top = 659.0
+offset_right = 637.0
+offset_bottom = 693.0
+theme_override_colors/font_color = Color(0.035, 0.039, 0.047, 1)
+theme_override_fonts/font = SubResource("Font_hud")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_key")
+text = "SPACE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prompt" type="Label" parent="."]
+offset_left = 650.0
+offset_top = 632.0
+offset_right = 850.0
+offset_bottom = 720.0
+theme_override_fonts/font = SubResource("Font_hud")
+text = "SERVE"
+vertical_alignment = 1
